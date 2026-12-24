@@ -1,0 +1,32 @@
+name: Flashlight
+options:
+  bundleIdPrefix: com.chunxingyao
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: zh-Hans
+targets:
+  Flashlight:
+    type: application
+    platform: iOS
+    sources: [Flashlight]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.chunxingyao.flashlight
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+    info:
+      path: Flashlight/Info.plist
+      properties:
+        CFBundleDisplayName: 手电筒
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
