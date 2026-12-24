@@ -37,11 +37,10 @@ struct ContentView: View {
             UIImpactFeedbackGenerator(style: .medium).impactOccurred()
             torch.toggle()
         } label: {
-            Image(systemName: "power")
-                .font(.system(size: 80, weight: .medium))
-                .foregroundStyle(torch.isOn ? Color.black : Color.white)
+            Image(torch.isOn ? "OnButton" : "OffButton")
+                .resizable()
+                .scaledToFill()
                 .frame(width: 220, height: 220)
-                .background(buttonBackground)
                 .clipShape(Circle())
                 .contentShape(Circle())
                 .shadow(color: torch.isOn ? .yellow.opacity(0.6) : .clear, radius: 40)
@@ -51,18 +50,6 @@ struct ContentView: View {
         .animation(.easeOut(duration: 0.15), value: torch.isOn)
         .accessibilityLabel("手电筒")
         .accessibilityValue(torch.isOn ? "已开启" : "已关闭")
-    }
-
-    @ViewBuilder
-    private var buttonBackground: some View {
-        if torch.isOn {
-            Color.yellow
-        } else {
-            Image("OffButton")
-                .resizable()
-                .scaledToFill()
-                .overlay(Color.black.opacity(0.2))
-        }
     }
 
     private var brightnessSlider: some View {
