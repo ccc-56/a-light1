@@ -41,7 +41,9 @@ struct ContentView: View {
                 .font(.system(size: 80, weight: .medium))
                 .foregroundStyle(torch.isOn ? Color.black : Color.white)
                 .frame(width: 220, height: 220)
-                .background(Circle().fill(torch.isOn ? Color.yellow : Color(white: 0.15)))
+                .background(buttonBackground)
+                .clipShape(Circle())
+                .contentShape(Circle())
                 .shadow(color: torch.isOn ? .yellow.opacity(0.6) : .clear, radius: 40)
         }
         .buttonStyle(.plain)
@@ -49,6 +51,18 @@ struct ContentView: View {
         .animation(.easeOut(duration: 0.15), value: torch.isOn)
         .accessibilityLabel("手电筒")
         .accessibilityValue(torch.isOn ? "已开启" : "已关闭")
+    }
+
+    @ViewBuilder
+    private var buttonBackground: some View {
+        if torch.isOn {
+            Color.yellow
+        } else {
+            Image("OffButton")
+                .resizable()
+                .scaledToFill()
+                .overlay(Color.black.opacity(0.2))
+        }
     }
 
     private var brightnessSlider: some View {
